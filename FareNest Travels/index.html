@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FareNest Travels - Premium UK-based travel agency. Book affordable flights worldwide with ATOL protection. Save up to 40% on international tickets.">
+    <meta name="keywords" content="flight booking, travel agency UK, cheap flights, ATOL protected, IATA certified">
+    <meta name="author" content="FareNest Travels">
+    <title>FareNest Travels | Premium Flight Booking UK</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-container">
+                <img src="assets/logo.png" alt="FareNest Travels Logo" class="logo" id="mainLogo">
+                <span class="logo-text">FareNest Travels</span>
+            </div>
+            <nav class="navbar">
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#flights" class="nav-link">Flights</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <button class="cta-button" id="ctaQuoteBtn">
+                    <i class="fas fa-ticket-alt"></i> Get Quote
+                </button>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Book Affordable Flights Worldwide</h1>
+            <p>Save up to 40% on international tickets with FareNest Travels</p>
+            <button class="hero-cta" id="scrollToFormBtn">
+                <i class="fas fa-search"></i> Search Flights Now
+            </button>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <div class="trust-badges-container">
+        <div class="container">
+            <div class="trust-badges">
+                <div class="badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <strong>ATOL Protected</strong>
+                        <small>License: 10253</small>
+                    </div>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-certificate"></i>
+                    <div>
+                        <strong>IATA Certified</strong>
+                        <small>05-761892</small>
+                    </div>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-flag-uk"></i>
+                    <div>
+                        <strong>UK-Based Agency</strong>
+                        <small>Edinburgh, Scotland</small>
+                    </div>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-star-of-life"></i>
+                    <div>
+                        <strong>5+ Years Experience</strong>
+                        <small>Trusted Service</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flight Search Section -->
+    <section id="flights" class="flight-search-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Find Your Perfect Flight</h2>
+                <p>Search from over 5,000 airports worldwide</p>
+            </div>
+            <div class="search-card">
+                <form id="flightSearchForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label><i class="fas fa-plane-departure"></i> Flying From</label>
+                            <div class="airport-search-wrapper">
+                                <input type="text" id="fromAirportInput" class="airport-input" placeholder="Search airport or city..." autocomplete="off">
+                                <input type="hidden" id="fromAirportCode">
+                                <div id="fromDropdown" class="airport-dropdown"></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-plane-arrival"></i> Flying To</label>
+                            <div class="airport-search-wrapper">
+                                <input type="text" id="toAirportInput" class="airport-input" placeholder="Search airport or city..." autocomplete="off">
+                                <input type="hidden" id="toAirportCode">
+                                <div id="toDropdown" class="airport-dropdown"></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar-alt"></i> Departure Date</label>
+                            <input type="date" id="departureDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar-check"></i> Return Date</label>
+                            <input type="date" id="returnDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-user-friends"></i> Passengers</label>
+                            <div class="passenger-selector">
+                                <select id="adults" class="form-control">
+                                    <option value="1">1 Adult</option>
+                                    <option value="2">2 Adults</option>
+                                    <option value="3">3 Adults</option>
+                                    <option value="4">4 Adults</option>
+                                </select>
+                                <select id="children" class="form-control">
+                                    <option value="0">0 Children</option>
+                                    <option value="1">1 Child</option>
+                                    <option value="2">2 Children</option>
+                                    <option value="3">3 Children</option>
+                                </select>
+                                <select id="infants" class="form-control">
+                                    <option value="0">0 Infants</option>
+                                    <option value="1">1 Infant</option>
+                                    <option value="2">2 Infants</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" id="fullName" class="form-control" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-phone"></i> Phone</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="+44 123 456 7890" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="search-btn">
+                        <i class="fas fa-search"></i> Search Flights
+                    </button>
+                </form>
+                <div id="flightResults" class="flight-results"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About FareNest Travels</h2>
+                    <p>FareNest Travels is a premier UK-based travel agency dedicated to making international travel accessible and affordable for everyone. With our headquarters in Edinburgh, Scotland, we've been helping travelers discover the world for over 5 years.</p>
+                    <div class="about-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>ATOL Protected (10253)</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>IATA Certified (05-761892)</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>24/7 Customer Support</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Best Price Guarantee</span>
+                        </div>
+                    </div>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> 22 Princess Street, EH2 2AN, Scotland, UK</p>
+                        <p><i class="fas fa-phone"></i> +447988515953</p>
+                        <p><i class="fas fa-envelope"></i> info@farenesttravels.com</p>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Travel Experience">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>We're here to help with your travel needs</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-form-container">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" name="phone" placeholder="Your Phone">
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                    <div id="contactStatus"></div>
+                </div>
+                <div class="contact-info-card">
+                    <h3>Contact Information</h3>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>22 Princess Street, EH2 2AN<br>Scotland, UK</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <p>+447988515953</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <p>+447988515953 (WhatsApp)</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>info@farenesttravels.com</p>
+                    </div>
+                    <div class="hours">
+                        <h4>Business Hours</h4>
+                        <p>Monday - Friday: 9:00 AM - 8:00 PM</p>
+                        <p>Saturday: 10:00 AM - 6:00 PM</p>
+                        <p>Sunday: 11:00 AM - 4:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="assets/logo.png" alt="FareNest Travels" class="footer-logo">
+                    <p>Your trusted partner for affordable international travel</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#flights">Flights</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">ATOL Protection</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 FareNest Travels. All rights reserved. | ATOL Protected: 10253 | IATA: 05-761892</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="whatsapp-float" id="whatsappFloat">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>
